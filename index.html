@@ -7,7 +7,207 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style/style.css">
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --text: #f8fafc;
+      --muted: #9aa1ad;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,0.15);
+      --card: #151518;
+      --border: #232329;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(11,11,13,0.7);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 6vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 { font-weight: 900; font-size: 1.1rem; letter-spacing: 1px; }
+
+    nav a {
+      margin-left: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    nav a:hover { color: var(--text); }
+
+    section {
+      padding: 7rem 6vw;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .hero h2 {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 900;
+      max-width: 900px;
+      line-height: 1.1;
+    }
+
+    .hero h2 span { color: var(--accent); }
+
+    .hero p {
+      margin-top: 2rem;
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 3rem;
+      padding: 1rem 1.8rem;
+      background: var(--accent);
+      color: #020617;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+    }
+
+    .section-sub {
+      margin-top: 1rem;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      margin-top: 4rem;
+    }
+
+    .service {
+      background: linear-gradient(180deg, var(--card), #0b0b0d);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, var(--accent-soft), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .service:hover::before { opacity: 1; }
+
+    .service h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .service p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .stack-list {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .stack {
+      padding: 0.5rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .contact-icons {
+margin-top: 2.5rem;
+display: flex;
+justify-content: center;
+gap: 2rem;
+}
+
+
+.contact-icons a {
+width: 56px;
+height: 56px;
+display: flex;
+align-items: center;
+justify-content: center;
+border-radius: 50%;
+border: 1px solid var(--border);
+color: var(--muted);
+background: linear-gradient(180deg, var(--card), #0b0b0d);
+transition: all 0.35s ease;
+box-shadow: 0 0 0 rgba(56,189,248,0);
+}
+
+
+.contact-icons a:hover {
+color: var(--text);
+transform: translateY(-6px) scale(1.05);
+box-shadow: 0 0 30px rgba(56,189,248,0.25);
+border-color: var(--accent);
+}
+
+
+.contact-icons svg {
+width: 24px;
+height: 24px;
+}
+
+    footer {
+      padding: 4rem 6vw;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
 </head>
 <body>
 
@@ -15,18 +215,22 @@
   <h1>WALISTON</h1>
   <nav>
     <a href="#servicos">Serviços</a>
-    <a href="#stacks">Stacks</a>
+    <a href="#como-trabalho">Como trabalho</a>
+    <a href="#landing-security">Segurança</a>
     <a href="#contato">Contato</a>
   </nav>
 </header>
 
-<section class="hero">
-  <h2>Engenharia digital para <span>negócios</span> que exigem performance, segurança e clareza.</h2>
+<section class="hero" style="position:relative;overflow:hidden">
+  <canvas id="hero-canvas" style="position:absolute;inset:0;z-index:0"></canvas>
+  <div style="position:relative;z-index:1">
+  <h2>Soluções Web com <span>Engenharia e Segurança</span>.</h2>
   <p>
-    Eu desenho, construo e evoluo sistemas digitais sob medida. Nada genérico.
-    Cada linha de código existe para gerar valor real, escalar com segurança e performar no limite.
+    Projeto e desenvolvo sistemas web, APIs e softwares sob medida com alta performance.
+    A segurança é parte da arquitetura — não um recurso adicionado depois.
   </p>
   <a href="#contato" class="btn">Iniciar projeto</a>
+  </div>
 </section>
 
 <section id="servicos">
@@ -115,31 +319,31 @@
   </div>
 </section>
 
-<section id="seguranca-premium">
-  <h2 class="section-title">Segurança Digital Premium</h2>
-  <p class="section-sub">Blindagem total para sistemas críticos. Pensado para empresas que não podem correr riscos — nem técnicos, nem legais.</p>
+<section id="landing-security">
+  <h2 class="section-title">Segurança Premium — Sistemas Críticos</h2>
+  <p class="section-sub">Uma oferta focada em conversão para empresas que não podem sofrer com falhas, ataques ou instabilidade.</p>
 
   <div class="services">
     <div class="service reveal">
-      <span class="badge">MISSÃO CRÍTICA</span>
-      <h3>O que este pacote entrega</h3>
-      <p>Hardening avançado, arquitetura segura por padrão, auditorias recorrentes, monitoramento ativo e mitigação contínua de riscos.</p>
+      <span class="badge">O QUE VOCÊ RECEBE</span>
+      <h3>Arquitetura de Segurança Integrada</h3>
+      <p>Arquitetura secure-by-design, hardening, análise de vulnerabilidades e mitigação contínua de riscos.</p>
     </div>
 
     <div class="service reveal">
-      <span class="badge">PROTEÇÃO</span>
-      <h3>Para quem é</h3>
-      <p>Plataformas SaaS, sistemas financeiros, aplicações com dados sensíveis ou operações que não podem sofrer interrupções.</p>
+      <span class="badge">PARA QUEM É</span>
+      <h3>Produtos Digitais Críticos</h3>
+      <p>Plataformas SaaS, soluções fintech, sistemas internos e aplicações que lidam com dados sensíveis.</p>
     </div>
 
     <div class="service reveal">
-      <span class="badge">DIFERENCIAL</span>
-      <h3>Por que é diferente</h3>
-      <p>Segurança não é camada extra. Ela nasce junto com a arquitetura, o código e o processo. Isso reduz falhas antes mesmo delas existirem.</p>
+      <span class="badge">POR QUE FUNCIONA</span>
+      <h3>Prevenção acima de correção</h3>
+      <p>Corrigir falhas depois é caro. Projetar com segurança desde o início protege o crescimento e a reputação do negócio.</p>
     </div>
   </div>
 
-  <a href="#contato" class="btn" style="margin-top:3rem">Falar sobre Segurança Premium</a>
+  <a href="#contato" class="btn" style="margin-top:3rem">Solicitar avaliação de segurança</a>
 </section>
 
 <section id="por-que-seguranca">
@@ -192,16 +396,96 @@
 </section>
 
 <section id="contato">
-  <h2 class="section-title">Vamos construir algo sólido</h2>
-  <p class="section-sub">Se você busca alguém que pense além do código, esse é o momento.</p>
-  <a class="btn" href="mailto:wesantosdev@gmail.com">Falar comigo</a>
+<h2 class="section-title">Vamos conversar</h2>
+<p class="section-sub">Conte sobre seu produto, objetivos e riscos. Eu ajudo você a construir da forma certa.</p>
+<a class="btn" href="mailto:wesantosdev@gmail.com">Enviar e-mail</a>
+
+
+<div class="contact-icons">
+<a href="https://github.com/eu-waliston" target="_blank" aria-label="GitHub">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.11 3.29 9.45 7.86 10.98.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.55-3.88-1.55-.53-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.72-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.99 0 1.99.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.15 0 .31.21.68.8.56 4.57-1.53 7.86-5.87 7.86-10.98C23.5 5.74 18.27.5 12 .5z"/></svg>
+</a>
+
+
+<a href="https://www.linkedin.com/in/waliston-euripedes-7b2ba51b0/" target="_blank" aria-label="LinkedIn">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V24h-4zM8.5 8.5h3.8v2.1h.1c.53-1 1.83-2.1 3.77-2.1 4.03 0 4.78 2.65 4.78 6.1V24h-4v-7.5c0-1.79-.03-4.1-2.5-4.1-2.5 0-2.88 1.95-2.88 3.97V24h-4z"/></svg>
+</a>
+
+
+<a href="https://wa.me/55981238107" target="_blank" aria-label="WhatsApp">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.42 0 .04 5.38.04 12c0 2.12.55 4.19 1.6 6.02L0 24l6.18-1.62a11.95 11.95 0 0 0 5.86 1.49h.01c6.62 0 12-5.38 12-12a11.9 11.9 0 0 0-3.53-8.39zm-8.48 18.4h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.67.96.98-3.58-.23-.37a9.94 9.94 0 0 1-1.52-5.28c0-5.5 4.48-9.98 9.99-9.98a9.92 9.92 0 0 1 7.06 2.92 9.92 9.92 0 0 1 2.93 7.06c0 5.5-4.48 9.98-9.99 9.98zm5.48-7.48c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.66.15-.2.3-.76.97-.93 1.17-.17.2-.34.22-.64.07-.3-.15-1.25-.46-2.38-1.48-.88-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.66-1.59-.9-2.18-.24-.58-.48-.5-.66-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.12-.27-.2-.57-.35z"/></svg>
+</a>
+</div>
 </section>
 
 <footer>
   © 2026 · Waliston — Engenharia de Soluções Digitais
 </footer>
 
-<script src="script/script.js"></script>
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = 1;
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.15 });
+
+  reveals.forEach(el => {
+    el.style.opacity = 0;
+    el.style.transform = 'translateY(40px)';
+    el.style.transition = 'all 0.8s ease';
+    observer.observe(el);
+  });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+  const canvas = document.getElementById('hero-canvas');
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  const geometry = new THREE.BufferGeometry();
+  const count = 1200;
+  const positions = new Float32Array(count * 3);
+
+  for (let i = 0; i < count * 3; i++) {
+    positions[i] = (Math.random() - 0.5) * 12;
+  }
+
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+  const material = new THREE.PointsMaterial({
+    color: 0x38bdf8,
+    size: 0.02,
+    transparent: true,
+    opacity: 0.6
+  });
+
+  const points = new THREE.Points(geometry, material);
+  scene.add(points);
+  camera.position.z = 5;
+
+  function animate() {
+    requestAnimationFrame(animate);
+    points.rotation.y += 0.0006;
+    points.rotation.x += 0.0003;
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+</script>
 
 </body>
 </html>
